@@ -1,5 +1,8 @@
 import { Montserrat, Orbitron } from "next/font/google";
 import "./globals.css";
+import TopBar from "@/components/layout/TopBar";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
 // Body font: used for almost all text (headings, paragraphs, buttons).
 const montserrat = Montserrat({
@@ -31,7 +34,19 @@ export default function RootLayout({ children }) {
       className={`${montserrat.variable} ${orbitron.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white font-sans text-ink">
-        {children}
+        {/* Hidden link that keyboard users can use to jump past the menu */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Skip to content
+        </a>
+        <TopBar />
+        <Header />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

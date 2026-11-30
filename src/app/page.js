@@ -12,14 +12,9 @@ const colours = [
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 py-12 md:px-8">
-      {/* Logo */}
-      <p className="font-display text-3xl font-bold tracking-wide">
-        NEX<span className="text-brand">ORA</span>
-      </p>
-
+    <div className="mx-auto w-full max-w-7xl px-4 py-12 md:px-8">
       {/* Dark glow banner */}
-      <section className="glow-panel mt-8 rounded-3xl px-6 py-14 text-white md:px-12">
+      <section className="glow-panel rounded-3xl px-6 py-14 text-white md:px-12">
         <h1 className="font-display text-3xl font-bold leading-tight md:text-5xl">
           Modern Technology.
           <br />
@@ -56,6 +51,6 @@ export default function Home() {
           Montserrat Regular: body text in Ship Gray, used for descriptions and secondary info.
         </p>
       </div>
-    </main>
+    </div>
   );
 }
