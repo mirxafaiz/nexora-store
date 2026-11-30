@@ -37,7 +37,7 @@ export const products = [
     isFeatured: true,
     createdAt: "2026-10-02",
     images: [
-      { url: unsplash("1618366712010-f4ae9c647dcb"), alt: "Black over-ear wireless headphones" },
+      { url: unsplash("1624978960894-bed9218acd39"), alt: "Black wireless headphones with orange accents on a dark background" },
     ],
   },
   {
@@ -393,18 +393,18 @@ export const products = [
     name: "20,000mAh 22.5W Fast-Charge Power Bank",
     brand: "corelink",
     category: "charging-power",
-    shortDescription: "Reliable 20,000mAh power bank with built-in cables.",
-    description: "Corelink's power bank charges a typical phone 4 to 5 times. The three built-in cables mean you never need to carry an extra wire.",
+    shortDescription: "Reliable 20,000mAh power bank with a 3-in-1 cable included.",
+    description: "Corelink's power bank charges a typical phone 4 to 5 times. The included 3-in-1 cable charges almost any phone, so one wire is all you carry.",
     highlights: [
       "20,000mAh capacity",
       "22.5W fast charging",
-      "3 built-in cables",
+      "3-in-1 charging cable included",
       "LED battery indicator"
     ],
     specs: {
       Capacity: "20,000mAh",
       "Max output": "22.5 W",
-      "Built-in cables": "USB-C, Lightning, Micro-USB",
+      "Included cable": "3-in-1 (USB-C, Lightning, Micro-USB)",
       Weight: "420 g"
     },
     price: 8999,
@@ -451,15 +451,15 @@ export const products = [
   },
   {
     id: "p15",
-    slug: "corelink-100w-braided-usb-c-cable-2m",
-    name: "100W Braided USB-C Cable 2m",
+    slug: "corelink-100w-usb-c-to-usb-c-cable-2m",
+    name: "100W USB-C to USB-C Cable 2m",
     brand: "corelink",
     category: "charging-power",
-    shortDescription: "Tough braided USB-C to USB-C cable for 100W fast charging.",
-    description: "Corelink's braided cable is built to survive daily bending and travel. It supports 100W charging for laptops and fast data transfer for phones and tablets.",
+    shortDescription: "Durable USB-C to USB-C cable for 100W fast charging.",
+    description: "Corelink's reinforced cable is built to survive daily bending and travel. It supports 100W charging for laptops and fast data transfer for phones and tablets.",
     highlights: [
       "100W power delivery",
-      "Strong nylon braid",
+      "Reinforced, flexible connectors",
       "2 metres long",
       "Tested for 20,000+ bends"
     ],
@@ -477,7 +477,7 @@ export const products = [
     isFeatured: false,
     createdAt: "2026-03-28",
     images: [
-      { url: unsplash("1595756630452-736bc8ef3693"), alt: "Black braided USB-C cable" },
+      { url: unsplash("1615086169217-83e1c06c9f4f"), alt: "USB-C cable connector on a black background" },
     ],
   },
   {
@@ -517,7 +517,7 @@ export const products = [
     name: "Strike RGB Mechanical Keyboard",
     brand: "nyxon",
     category: "gaming-gear",
-    shortDescription: "Full-size mechanical gaming keyboard with per-key RGB.",
+    shortDescription: "Compact tenkeyless mechanical gaming keyboard with per-key RGB.",
     description: "Nyxon Strike uses tactile mechanical switches for fast, satisfying key presses. Customise the per-key RGB lighting and macros to match your games.",
     highlights: [
       "Tactile mechanical switches",
@@ -526,7 +526,7 @@ export const products = [
       "Detachable USB-C cable"
     ],
     specs: {
-      Layout: "Full-size",
+      Layout: "Tenkeyless (87 keys)",
       Switches: "Tactile mechanical, hot-swap",
       Lighting: "Per-key RGB",
       Connection: "USB-C wired"
@@ -606,23 +606,23 @@ export const products = [
   },
   {
     id: "p20",
-    slug: "nyxon-extended-rgb-gaming-mouse-pad",
-    name: "Extended RGB Gaming Mouse Pad",
+    slug: "nyxon-extended-desk-gaming-mouse-pad",
+    name: "Extended Desk Gaming Mouse Pad",
     brand: "nyxon",
     category: "gaming-gear",
-    shortDescription: "Large desk-size mouse pad with glowing RGB edges.",
-    description: "The Nyxon Extended pad covers your keyboard and mouse area with a smooth, fast surface. The rubber base stays put, and the RGB edge lighting adds glow to your setup.",
+    shortDescription: "Large desk-size mouse pad with a smooth, fast surface.",
+    description: "The Nyxon Extended pad covers your keyboard and mouse area with a smooth, fast surface. The rubber base stays put, and a water-resistant coating makes spills easy to wipe away.",
     highlights: [
       "Desk-size 80 × 30 cm surface",
-      "RGB edge lighting",
+      "Water-resistant coating",
       "Non-slip rubber base",
       "Stitched edges against fraying"
     ],
     specs: {
       Size: "80 × 30 cm",
       Thickness: "4 mm",
-      Lighting: "RGB, 10 modes",
-      Connection: "USB-C"
+      Surface: "Smooth micro-weave cloth",
+      Base: "Non-slip rubber"
     },
     price: 3499,
     discountPrice: 2999,
@@ -632,7 +632,7 @@ export const products = [
     isFeatured: false,
     createdAt: "2026-02-27",
     images: [
-      { url: unsplash("1727417453138-7d8efdd70fb3"), alt: "Gaming mouse on a desk pad with RGB edge lighting" },
+      { url: unsplash("1727417453138-7d8efdd70fb3"), alt: "Gaming mouse on a large dark desk pad" },
     ],
   },
   {
@@ -699,32 +699,33 @@ export const products = [
   },
   {
     id: "p23",
-    slug: "corelink-7-in-1-usb-c-hub",
-    name: "7-in-1 USB-C Hub",
+    slug: "corelink-7-port-usb-3-0-hub-with-power-switches",
+    name: "7-Port USB 3.0 Hub with Power Switches",
     brand: "corelink",
     category: "computer-accessories",
-    shortDescription: "Add seven ports to your laptop through one USB-C plug.",
-    description: "Corelink's hub turns one USB-C port into seven. Connect a monitor, drives, a keyboard and a mouse at once, and charge your laptop through the hub at the same time.",
+    shortDescription: "Seven fast USB ports, each with its own on/off switch.",
+    description: "Corelink's hub turns one USB port into seven. Each port has its own switch and light, so you can power devices on and off without unplugging them.",
     highlights: [
-      "7 ports from one USB-C plug",
-      "4K HDMI output",
-      "100W pass-through charging",
-      "Aluminium body"
+      "7 × USB 3.0 ports",
+      "On/off switch for every port",
+      "Up to 5 Gbps transfer speed",
+      "LED light for each port"
     ],
     specs: {
-      Ports: "HDMI 4K, 3× USB-A, USB-C PD, SD, microSD",
-      Charging: "100 W pass-through",
-      Body: "Aluminium"
+      Ports: "7× USB-A 3.0",
+      Speed: "Up to 5 Gbps",
+      Switches: "One per port",
+      Cable: "USB-A, 1 m"
     },
-    price: 9999,
-    discountPrice: 8499,
+    price: 5999,
+    discountPrice: 4999,
     stockQuantity: 42,
     rating: 4.5,
     reviewCount: 233,
     isFeatured: false,
     createdAt: "2026-05-14",
     images: [
-      { url: unsplash("1760376789487-994070337c76"), alt: "Black USB hub with seven ports" },
+      { url: unsplash("1760376789487-994070337c76"), alt: "Black USB hub with seven ports and power switches" },
     ],
   },
   {

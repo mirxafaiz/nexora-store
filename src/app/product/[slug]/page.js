@@ -1,0 +1,77 @@
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import Container from "@/components/ui/Container";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import Badge from "@/components/ui/Badge";
+import SectionHeading from "@/components/ui/SectionHeading";
+import ProductGallery from "@/components/product/ProductGallery";
+import ProductInfo from "@/components/product/ProductInfo";
+import ProductTabs from "@/components/product/ProductTabs";
+import ProductGrid from "@/components/product/ProductGrid";
+import ProductPageSkeleton from "@/components/product/ProductPageSkeleton";
+import { getAllProducts, getProductBySlug, getRelatedProducts } from "@/lib/products";
+import { getDiscountPercent } from "@/lib/format";
+
+// Build all 30 product pages in advance.
+export function generateStaticParams() {
+  return getAllProducts().map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const product = getProductBySlug(slug);
+  if (!product) return {};
+  return {
+    title: `${product.brand.name} ${product.name}`,
+    description: product.shortDescription,
+    openGraph: { images: [product.images[0].url] },
+  };
+}
+
+// /product/auralyn-studio-anc-wireless-headphones etc.
+// Next.js 16 tip: the page is NOT async. The part that reads the address (params)
+// sits inside <Suspense>, so opening a product can start instantly.
+export default function ProductPage({ params }) {
+  return (
+    <Container className="py-8 md:py-12">
+      <Suspense fallback={<ProductPageSkeleton />}>
+        <ProductDetails params={params} />
+      </Suspense>
+    </Container>
+  );
+}
+
+async function ProductDetails({ params }) {
+  const { slug } = await params;
+  const product = getProductBySlug(slug);
+  if (!product) notFound();
+
+  const discount = getDiscountPercent(product);
+  const related = getRelatedProducts(product);
+
+  return (
+    <>
+      <Breadcrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: product.category.name, href: `/category/${product.category.slug}` },
+          { label: product.name },
+        ]}
+      />
+
+      <div className="mt-6 grid gap-8 lg:grid-cols-[55fr_45fr] lg:gap-14">
+        <ProductGallery images={product.images} badge={discount > 0 ? <Badge>-{discount}%</Badge> : null} />
+        <ProductInfo product={product} />
+      </div>
+
+      <ProductTabs description={product.description} highlights={product.highlights} specs={product.specs} />
+
+      {related.length > 0 && (
+        <section className="mt-16 md:mt-20">
+          <SectionHeading title="You may also like" href={`/category/${product.category.slug}`} />
+          <ProductGrid products={related} />
+        </section>
+      )}
+    </>
+  );
+}

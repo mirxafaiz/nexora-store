@@ -5,6 +5,7 @@
 import { products } from "@/data/products";
 import { categories } from "@/data/categories";
 import { brands } from "@/data/brands";
+import { matchesQuery } from "@/lib/filters";
 
 // Adds the full brand and category objects to a product (like a database "join").
 function withRelations(product) {
@@ -55,16 +56,10 @@ export function getRelatedProducts(product, limit = 4) {
     .map(withRelations);
 }
 
-// Simple text search over name, brand, category and description.
+// Text search over name, brand, category and short description.
 export function searchProducts(query) {
-  const q = query.trim().toLowerCase();
-  if (!q) return [];
-  return getAllProducts().filter((p) =>
-    [p.name, p.brand?.name, p.category?.name, p.shortDescription]
-      .join(" ")
-      .toLowerCase()
-      .includes(q)
-  );
+  if (!query.trim()) return [];
+  return getAllProducts().filter((p) => matchesQuery(p, query));
 }
 
 export function getCategoryBySlug(slug) {

@@ -183,15 +183,15 @@
 | 12 | Nano 65W GaN USB-C Charger | Voltrix | Charging | 12,999 | — | 48 | 4.7 (154) |
 | 13 | 20,000mAh 22.5W Fast-Charge Power Bank | Corelink | Charging | 8,999 | 7,999 | 60 | 4.4 (287) |
 | 14 | 15W Fast Wireless Charging Pad | Voltrix | Charging | 5,999 | 4,999 | 11 | 4.6 (88) |
-| 15 | 100W Braided USB-C Cable 2m | Corelink | Charging | 2,499 | 1,999 | 150 | 4.7 (402) |
+| 15 | 100W USB-C to USB-C Cable 2m | Corelink | Charging | 2,499 | 1,999 | 150 | 4.7 (402) |
 | 16 | Phantom Ultralight Wireless Gaming Mouse ★ | Nyxon | Gaming | 39,999 | 35,999 | 16 | 4.8 (330) |
 | 17 | Strike RGB Mechanical Keyboard | Nyxon | Gaming | 49,999 | — | 8 | 4.6 (141) |
 | 18 | Echo 7.1 Surround Gaming Headset | Nyxon | Gaming | 24,999 | 21,999 | 30 | 4.7 (459) |
 | 19 | Pulse Wireless Game Controller | Nyxon | Gaming | 21,999 | — | 19 | 4.8 (377) |
-| 20 | Extended RGB Gaming Mouse Pad | Nyxon | Gaming | 3,499 | 2,999 | 70 | 4.3 (205) |
+| 20 | Extended Desk Gaming Mouse Pad | Nyxon | Gaming | 3,499 | 2,999 | 70 | 4.3 (205) |
 | 21 | Flow Wireless Ergonomic Mouse ★ | Orvio | Computer Acc. | 29,999 | — | 20 | 4.9 (512) |
 | 22 | Slim Wireless Keyboard | Orvio | Computer Acc. | 32,999 | 29,999 | 13 | 4.7 (198) |
-| 23 | 7-in-1 USB-C Hub | Corelink | Computer Acc. | 9,999 | 8,499 | 42 | 4.5 (233) |
+| 23 | 7-Port USB 3.0 Hub with Power Switches | Corelink | Computer Acc. | 5,999 | 4,999 | 42 | 4.5 (233) |
 | 24 | Lift Aluminium Laptop Stand | Orvio | Computer Acc. | 6,999 | — | 35 | 4.6 (167) |
 | 25 | Vision 1080p HD Webcam | Orvio | Computer Acc. | 21,999 | 18,999 | 4 | 4.6 (284) |
 | 26 | Mini Smart Speaker | Lumora | Smart Home | 13,999 | — | 27 | 4.5 (143) |
@@ -206,6 +206,8 @@ a full description, 4 benefit points, a specifications list and 1 verified photo
 > **Changed in Step 3** so every photo honestly matches its product: #14 was a 3-in-1 charging *stand* (no matching free
 > photo, now a charging *pad*, repriced), #27 dropped "with Clock" (photo shows no clock), #30 was a smart *plug*
 > (no usable free photo, now a smart thermostat).
+> **Changed after a close photo check:** #1, #15 got new photos (old ones showed real brand logos); #15 is no longer
+> "braided", #20 dropped "RGB", #23 became a 7-port USB hub (repriced) and #17 is tenkeyless, all to match their photos.
 
 ---
 

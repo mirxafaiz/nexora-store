@@ -8,7 +8,7 @@ export const heroSlides = [
     title: "Save Rs 10,000 on studio sound.",
     text: "Auralyn Studio ANC: 30 hours of quiet, wherever you go.",
     cta: { label: "Explore Now", href: "/product/auralyn-studio-anc-wireless-headphones" },
-    image: { url: unsplash("1520170350707-b2da59970118", 1400), alt: "Black wireless headphones on a dark background" },
+    image: { url: unsplash("1624978960894-bed9218acd39", 1400), alt: "Black wireless headphones with orange accents on a dark background" },
   },
   {
     eyebrow: "Gaming Week",
