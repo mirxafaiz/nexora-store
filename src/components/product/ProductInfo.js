@@ -2,10 +2,10 @@ import Link from "next/link";
 import { Check, CircleExclamationPoint, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import PriceTag from "@/components/ui/PriceTag";
 import RatingStars from "@/components/ui/RatingStars";
+import PurchaseBox from "./PurchaseBox";
 import { formatPrice, getStockStatus } from "@/lib/format";
 
 // Right-hand column of the product page: brand, name, rating, price, stock, highlights.
-// The quantity selector and Add to Cart button are added here in Step 6.
 export default function ProductInfo({ product }) {
   const stock = getStockStatus(product.stockQuantity);
   const saving = product.discountPrice ? product.price - product.discountPrice : 0;
@@ -52,9 +52,9 @@ export default function ProductInfo({ product }) {
         ))}
       </ul>
 
-      {/* Step 6: quantity selector + Add to Cart + Wishlist go here */}
+      <PurchaseBox product={product} />
 
-      <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+      <ul className="mt-8 grid gap-3 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
         {[
           { icon: Truck, text: "Free delivery over Rs 5,000" },
           { icon: RotateCcw, text: "7-day easy returns" },

@@ -3,12 +3,13 @@ import Link from "next/link";
 import Badge from "@/components/ui/Badge";
 import PriceTag from "@/components/ui/PriceTag";
 import RatingStars from "@/components/ui/RatingStars";
+import ProductCardActions from "./ProductCardActions";
 import { getDiscountPercent, getStockStatus } from "@/lib/format";
 
 // The most-used component on the site (docs/DESIGN_SYSTEM.md, section 6.7).
 // The product name's link is stretched over the whole card (the "after:" classes),
-// so the entire card is clickable. In Step 6 we add the Add-to-Cart and Wishlist
-// buttons on top of it.
+// so the entire card is clickable. ProductCardActions puts the heart and
+// Add-to-Cart buttons on top of the photo.
 export default function ProductCard({ product, imageSizes }) {
   const image = product.images[0];
   const discount = getDiscountPercent(product);
@@ -31,6 +32,8 @@ export default function ProductCard({ product, imageSizes }) {
           {discount > 0 && <Badge>-{discount}%</Badge>}
           {!stock.inStock && <Badge variant="dark">Out of stock</Badge>}
         </div>
+
+        <ProductCardActions product={product} />
       </div>
 
       <div className="mt-4 space-y-1.5">

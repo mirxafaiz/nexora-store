@@ -3,6 +3,8 @@ import "./globals.css";
 import TopBar from "@/components/layout/TopBar";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import Providers from "@/context/Providers";
+import CartToast from "@/components/cart/CartToast";
 
 // Body font: used for almost all text (headings, paragraphs, buttons).
 const montserrat = Montserrat({
@@ -41,12 +43,16 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
-        <TopBar />
-        <Header />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        {/* Providers: makes the cart and wishlist available on every page */}
+        <Providers>
+          <TopBar />
+          <Header />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <CartToast />
+        </Providers>
       </body>
     </html>
   );
