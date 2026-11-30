@@ -1,5 +1,9 @@
-// TEMPORARY style-check page (Step 1).
-// It only shows the new fonts and colours. The real home page replaces it in Step 4.
+import Image from "next/image";
+import { getAllProducts } from "@/lib/products";
+import { formatPrice, getFinalPrice } from "@/lib/format";
+
+// TEMPORARY style-check page (Steps 1–3).
+// Shows the fonts, colours and all 30 demo products. The real home page replaces it in Step 4.
 
 const colours = [
   { name: "Sunset Orange", className: "bg-brand", hex: "#FE5A45", dark: true },
@@ -11,6 +15,8 @@ const colours = [
 ];
 
 export default function Home() {
+  const products = getAllProducts();
+
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-12 md:px-8">
       {/* Dark glow banner */}
@@ -50,6 +56,29 @@ export default function Home() {
         <p className="py-4 text-ship-gray">
           Montserrat Regular: body text in Ship Gray, used for descriptions and secondary info.
         </p>
+      </div>
+
+      {/* Step 3 check: every product photo and price */}
+      <h2 className="mt-12 text-2xl font-bold">All {products.length} demo products</h2>
+      <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-6">
+        {products.map((p) => (
+          <div key={p.id}>
+            <div className="relative aspect-square overflow-hidden rounded-2xl bg-alabaster">
+              <Image
+                src={p.images[0].url}
+                alt={p.images[0].alt}
+                fill
+                sizes="(min-width: 1024px) 16vw, (min-width: 768px) 25vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-ship-gray">
+              {p.brand.name}
+            </p>
+            <p className="text-sm font-semibold leading-snug">{p.name}</p>
+            <p className="text-sm font-bold">{formatPrice(getFinalPrice(p))}</p>
+          </div>
+        ))}
       </div>
     </div>
   );

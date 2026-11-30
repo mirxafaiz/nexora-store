@@ -163,7 +163,7 @@
 | **Nyxon** | Gaming Gear | RGB gaming gear |
 | **Orvio** | Computer Accessories | Minimal work-desk accessories |
 | **Lumora** | Smart Home | Smart speakers & lighting |
-| **Hivo** | Smart Home | Home security & smart plugs |
+| **Hivo** | Smart Home | Home security & climate control |
 
 ### 6.2 Product list
 
@@ -182,7 +182,7 @@
 | 11 | PowerCore 24,000mAh 140W Power Bank ★ | Voltrix | Charging | 34,999 | 31,999 | 25 | 4.8 (210) |
 | 12 | Nano 65W GaN USB-C Charger | Voltrix | Charging | 12,999 | — | 48 | 4.7 (154) |
 | 13 | 20,000mAh 22.5W Fast-Charge Power Bank | Corelink | Charging | 8,999 | 7,999 | 60 | 4.4 (287) |
-| 14 | 3-in-1 Wireless Charging Stand | Voltrix | Charging | 29,999 | — | 11 | 4.6 (88) |
+| 14 | 15W Fast Wireless Charging Pad | Voltrix | Charging | 5,999 | 4,999 | 11 | 4.6 (88) |
 | 15 | 100W Braided USB-C Cable 2m | Corelink | Charging | 2,499 | 1,999 | 150 | 4.7 (402) |
 | 16 | Phantom Ultralight Wireless Gaming Mouse ★ | Nyxon | Gaming | 39,999 | 35,999 | 16 | 4.8 (330) |
 | 17 | Strike RGB Mechanical Keyboard | Nyxon | Gaming | 49,999 | — | 8 | 4.6 (141) |
@@ -195,13 +195,17 @@
 | 24 | Lift Aluminium Laptop Stand | Orvio | Computer Acc. | 6,999 | — | 35 | 4.6 (167) |
 | 25 | Vision 1080p HD Webcam | Orvio | Computer Acc. | 21,999 | 18,999 | 4 | 4.6 (284) |
 | 26 | Mini Smart Speaker | Lumora | Smart Home | 13,999 | — | 27 | 4.5 (143) |
-| 27 | Dot Smart Speaker with Clock ★ | Lumora | Smart Home | 15,999 | 13,999 | 24 | 4.6 (219) |
+| 27 | Home 360° Smart Speaker ★ | Lumora | Smart Home | 15,999 | 13,999 | 24 | 4.6 (219) |
 | 28 | Cam 360 Wi-Fi Security Camera | Hivo | Smart Home | 8,499 | 7,299 | 38 | 4.5 (306) |
 | 29 | Smart LED Colour Bulb | Lumora | Smart Home | 2,999 | — | 90 | 4.3 (178) |
-| 30 | Mini Smart Plug | Hivo | Smart Home | 3,499 | 2,999 | 55 | 4.4 (121) |
+| 30 | Smart Wi-Fi Thermostat | Hivo | Smart Home | 24,999 | 21,999 | 55 | 4.4 (121) |
 
-Each product will also get: a URL slug (e.g. `auralyn-studio-anc-wireless-headphones`), a one-line summary,
-a full description, 3–5 benefit points, a specifications list and 1–3 images.
+Each product also has: a URL slug (e.g. `auralyn-studio-anc-wireless-headphones`), a one-line summary,
+a full description, 4 benefit points, a specifications list and 1 verified photo (the gallery supports more later).
+
+> **Changed in Step 3** so every photo honestly matches its product: #14 was a 3-in-1 charging *stand* (no matching free
+> photo, now a charging *pad*, repriced), #27 dropped "with Clock" (photo shows no clock), #30 was a smart *plug*
+> (no usable free photo, now a smart thermostat).
 
 ---
 
