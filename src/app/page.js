@@ -1,85 +1,62 @@
-import Image from "next/image";
-import { getAllProducts } from "@/lib/products";
-import { formatPrice, getFinalPrice } from "@/lib/format";
+import Container from "@/components/ui/Container";
+import SectionHeading from "@/components/ui/SectionHeading";
+import ProductGrid from "@/components/product/ProductGrid";
+import HeroSlider from "@/components/home/HeroSlider";
+import CategoryGrid from "@/components/home/CategoryGrid";
+import PromoBanner from "@/components/home/PromoBanner";
+import ProductShowcase from "@/components/home/ProductShowcase";
+import TrustStrip from "@/components/home/TrustStrip";
+import BrandStrip from "@/components/home/BrandStrip";
+import { heroSlides } from "@/data/heroSlides";
+import {
+  getAllBrands,
+  getAllCategories,
+  getBestSellers,
+  getFeaturedProducts,
+  getNewestProducts,
+  getProductsByCategory,
+} from "@/lib/products";
+import { getDiscountPercent } from "@/lib/format";
+import { unsplash } from "@/lib/images";
 
-// TEMPORARY style-check page (Steps 1–3).
-// Shows the fonts, colours and all 30 demo products. The real home page replaces it in Step 4.
-
-const colours = [
-  { name: "Sunset Orange", className: "bg-brand", hex: "#FE5A45", dark: true },
-  { name: "Coral", className: "bg-coral", hex: "#FD814C", dark: true },
-  { name: "Black", className: "bg-ink", hex: "#000000", dark: true },
-  { name: "Mine Shaft", className: "bg-mine-shaft", hex: "#292929", dark: true },
-  { name: "Ship Gray", className: "bg-ship-gray", hex: "#3F3D41", dark: true },
-  { name: "Alabaster", className: "bg-alabaster border border-ink/10", hex: "#FAFAFA", dark: false },
-];
-
-export default function Home() {
-  const products = getAllProducts();
+// NEXORA home page (docs/PROJECT_REQUIREMENTS.md, section 4.2).
+export default function HomePage() {
+  // Biggest real discount in Gaming Gear, so the promo banner never over-promises.
+  const gamingDeal = Math.max(...getProductsByCategory("gaming-gear").map(getDiscountPercent));
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-12 md:px-8">
-      {/* Dark glow banner */}
-      <section className="glow-panel rounded-3xl px-6 py-14 text-white md:px-12">
-        <h1 className="font-display text-3xl font-bold leading-tight md:text-5xl">
-          Modern Technology.
-          <br />
-          Smarter Living.
-        </h1>
-        <p className="mt-4 max-w-md text-white/70">
-          Style check: Orbitron headline, Montserrat body text, black panel with orange glow.
-        </p>
-        <button className="mt-8 rounded-full bg-brand px-6 py-3 font-semibold text-white">
-          Explore Now →
-        </button>
+    <Container className="space-y-12 py-6 md:space-y-20 md:py-8">
+      <HeroSlider slides={heroSlides} />
+
+      <TrustStrip />
+
+      <CategoryGrid categories={getAllCategories()} />
+
+      <section>
+        <SectionHeading title="Featured Products" href="/shop" />
+        <ProductGrid products={getFeaturedProducts().slice(0, 4)} />
       </section>
 
-      {/* Colour swatches */}
-      <h2 className="mt-12 text-2xl font-bold">Colours</h2>
-      <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-        {colours.map((c) => (
-          <div
-            key={c.name}
-            className={`${c.className} flex h-32 flex-col justify-between rounded-2xl p-4 ${c.dark ? "text-white" : "text-ink"}`}
-          >
-            <span className="text-xs font-semibold">{c.hex}</span>
-            <span className="font-display text-sm">{c.name}</span>
-          </div>
-        ))}
-      </div>
+      <PromoBanner
+        eyebrow="Gaming Week"
+        bigText={`${gamingDeal}% OFF`}
+        headline={`Save up to ${gamingDeal}% on Nyxon gaming gear`}
+        text="Ultralight mice, surround headsets and RGB mouse pads, while stocks last."
+        cta={{ label: "Shop Gaming", href: "/category/gaming-gear" }}
+        image={{
+          url: unsplash("1771444700533-ff7aa34d29fe", 1400),
+          alt: "Black honeycomb gaming mouse with blue lighting",
+        }}
+      />
 
-      {/* Type samples */}
-      <h2 className="mt-12 text-2xl font-bold">Typography</h2>
-      <div className="mt-6 divide-y divide-ink/10">
-        <p className="py-4 font-display text-4xl">Orbitron: The quick brown fox</p>
-        <p className="py-4 text-2xl font-bold">Montserrat Bold: Shop by Categories</p>
-        <p className="py-4 text-ship-gray">
-          Montserrat Regular: body text in Ship Gray, used for descriptions and secondary info.
-        </p>
-      </div>
+      <ProductShowcase
+        tabs={[
+          { label: "New Arrivals", products: getNewestProducts(8) },
+          { label: "Best Sellers", products: getBestSellers(8) },
+        ]}
+      />
 
-      {/* Step 3 check: every product photo and price */}
-      <h2 className="mt-12 text-2xl font-bold">All {products.length} demo products</h2>
-      <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-6">
-        {products.map((p) => (
-          <div key={p.id}>
-            <div className="relative aspect-square overflow-hidden rounded-2xl bg-alabaster">
-              <Image
-                src={p.images[0].url}
-                alt={p.images[0].alt}
-                fill
-                sizes="(min-width: 1024px) 16vw, (min-width: 768px) 25vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-ship-gray">
-              {p.brand.name}
-            </p>
-            <p className="text-sm font-semibold leading-snug">{p.name}</p>
-            <p className="text-sm font-bold">{formatPrice(getFinalPrice(p))}</p>
-          </div>
-        ))}
-      </div>
-    </div>
+      <BrandStrip brands={getAllBrands()} />
+    </Container>
   );
 }
