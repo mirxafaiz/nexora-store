@@ -32,6 +32,11 @@ export default function LoginForm({ next, notice }) {
         error={state?.errors?.password}
         required
       />
+      <p className="-mt-2 text-right text-sm">
+        <Link href="/forgot-password" className="font-semibold text-ship-gray underline-offset-4 hover:text-brand hover:underline">
+          Forgot password?
+        </Link>
+      </p>
       <button
         type="submit"
         disabled={pending}

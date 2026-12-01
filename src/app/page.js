@@ -35,6 +35,9 @@ export default async function HomePage() {
 
   return (
     <Container className="space-y-12 py-6 md:space-y-20 md:py-8">
+      {/* Every page needs one main heading (for screen readers and Google).
+          The slider already shows big titles, so this one is hidden on screen. */}
+      <h1 className="sr-only">NEXORA: shop audio, wearables, chargers, gaming gear and smart home gadgets online</h1>
       <HeroSlider slides={heroSlides} />
 
       <TrustStrip />

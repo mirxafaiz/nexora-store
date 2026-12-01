@@ -71,6 +71,21 @@ export async function deleteProduct(prevState, formData) {
   return { success: true };
 }
 
+// Delete a message from the Contact page (after it has been answered).
+export async function deleteMessage(prevState, formData) {
+  if (!(await isAdmin())) return { message: NOT_ADMIN };
+
+  const id = String(formData.get("id") ?? "");
+  if (!isUuid(id)) return { message: "Unknown message." };
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("contact_messages").delete().eq("id", id).select("id");
+  if (error || data.length === 0) return { message: "Could not delete this message." };
+
+  refresh();
+  return { success: true };
+}
+
 // Change an order's status. Cancelling puts the items back in stock (done in the database).
 export async function updateOrderStatus(prevState, formData) {
   if (!(await isAdmin())) return { message: NOT_ADMIN, nonce: nonce() };

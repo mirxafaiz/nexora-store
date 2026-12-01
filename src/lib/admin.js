@@ -82,6 +82,18 @@ export async function getProductOptions() {
   return { categories: categories.data, brands: brands.data };
 }
 
+// Messages sent from the Contact page, newest first.
+export async function getAdminMessages() {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("contact_messages")
+    .select("id, name, email, subject, message, created_at")
+    .order("created_at", { ascending: false })
+    .limit(200);
+  if (error) throw new Error("Could not load messages.");
+  return data;
+}
+
 // All orders with their items, newest first.
 export async function getAdminOrders() {
   const supabase = await createClient();

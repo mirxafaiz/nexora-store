@@ -10,7 +10,7 @@ export const metadata = { title: "Log In" };
 async function LoginContent({ searchParams }) {
   const params = await searchParams;
   const next = safeNext(params?.next);
-  const notice = params?.error === "confirm" ? "That confirmation link is invalid or has expired. Please log in or register again." : null;
+  const notice = params?.error === "confirm" ? "That email link is invalid or has expired. Please try again." : null;
   return <LoginForm next={next} notice={notice} />;
 }
 

@@ -65,14 +65,20 @@ my-store/
 │   │   │   ├── page.js
 │   │   │   └── orders/page.js
 │   │   ├── about/page.js
-│   │   ├── contact/page.js
+│   │   ├── contact/page.js            ← form saves to contact_messages
+│   │   ├── forgot-password/page.js    ← email a reset link
+│   │   ├── reset-password/page.js     ← choose a new password
+│   │   ├── not-found.js               ← custom 404 page
+│   │   ├── icon.svg, apple-icon.png, favicon.ico
+│   │   ├── robots.js, sitemap.js      ← for search engines
 │   │   └── admin/                     ← admin dashboard (Phase 9)
 │   │       ├── layout.js              ← dark side menu (the admin check is in each page)
 │   │       ├── page.js                ← stats, recent orders, low stock
 │   │       ├── products/page.js       ← list + search + delete
 │   │       ├── products/new/page.js
 │   │       ├── products/[id]/edit/page.js
-│   │       └── orders/page.js         ← status tabs + status updates
+│   │       ├── orders/page.js         ← status tabs + status updates
+│   │       └── messages/page.js       ← contact form messages
 │   │
 │   ├── components/                    ← REUSABLE building blocks
 │   │   ├── layout/

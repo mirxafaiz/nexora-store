@@ -5,6 +5,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Providers from "@/context/Providers";
 import CartToast from "@/components/cart/CartToast";
+import { SITE_URL } from "@/lib/site";
 
 // Body font: used for almost all text (headings, paragraphs, buttons).
 const montserrat = Montserrat({
@@ -21,12 +22,20 @@ const orbitron = Orbitron({
 });
 
 export const metadata = {
+  // Full site address, so link previews and the sitemap use absolute links.
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "NEXORA | Modern Technology. Smarter Living.",
     template: "%s | NEXORA", // other pages show e.g. "Shop | NEXORA"
   },
   description:
     "Shop audio devices, smart wearables, chargers, gaming gear, computer accessories and smart home gadgets at NEXORA.",
+  // What WhatsApp, LinkedIn etc. show when someone shares a link.
+  openGraph: {
+    siteName: "NEXORA",
+    type: "website",
+    locale: "en_PK",
+  },
 };
 
 export default function RootLayout({ children }) {

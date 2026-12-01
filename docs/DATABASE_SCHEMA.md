@@ -50,6 +50,7 @@ auth.users (managed by Supabase)
 | `profiles` | Extra user info (name, phone, role) | Owner, Admin | Owner (name/phone only) |
 | `orders` | One row per order | Owner, Admin | Created via `place_order()`; status changed by Admin via `admin_update_order_status()` |
 | `order_items` | Products inside each order | Owner, Admin | Created via `place_order()` |
+| `contact_messages` | Messages from the Contact page | Admin | Anyone can send |
 | `wishlist_items` | Saved products per user | Owner | Owner |
 | `reviews` | User reviews *(future, not built now)* | Everyone | Owner |
 
@@ -486,6 +487,11 @@ database contain exactly the same 6 categories, 10 brands and 30 products. Run i
   back in stock. Cancelled orders are locked, and delivered orders can't be cancelled.
 - Both run as the calling user (`security invoker`), check `is_admin()` first, and are not callable
   by logged-out visitors.
+
+### 5.4c Contact messages — `supabase/contact.sql` (Phase 10, run FIFTH)
+Table `contact_messages` (name, email, subject, message, optional `user_id`, `created_at`) for the
+Contact page form. Anyone may **insert** (a logged-in user can only attach their own id);
+only admins may **read** and **delete** (shown in `/admin/messages`). Length checks live in the table.
 
 ### 5.5 Making yourself admin
 After registering on the site, run once in the SQL Editor:

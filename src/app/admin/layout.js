@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import Container from "@/components/ui/Container";
 import AdminNav from "@/components/admin/AdminNav";
+import AdminNavLinks from "@/components/admin/AdminNavLinks";
 
 // Admin pages should never appear in Google.
 export const metadata = { robots: { index: false, follow: false } };
@@ -16,7 +18,11 @@ export default function AdminLayout({ children }) {
           <p className="mb-4 hidden px-4 pt-2 font-display text-sm font-bold tracking-widest text-white lg:block">
             NEXORA <span className="text-brand">ADMIN</span>
           </p>
-          <AdminNav />
+          {/* With cacheComponents on, reading the URL (AdminNav) must be inside Suspense.
+              Until it is ready, the same links show without highlighting. */}
+          <Suspense fallback={<AdminNavLinks pathname={null} />}>
+            <AdminNav />
+          </Suspense>
         </aside>
         <div className="min-w-0">{children}</div>
       </div>
