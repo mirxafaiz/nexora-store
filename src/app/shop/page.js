@@ -14,10 +14,10 @@ export const metadata = {
 };
 
 // /shop: every product, with filters and sorting.
-// The page itself is not async: the part that reads the web address (ProductBrowser)
-// sits inside <Suspense>, so the rest of the page can be prepared in advance.
-export default function ShopPage({ searchParams }) {
-  const products = getAllProducts();
+// The product catalog is cached (see lib/products.js), so this page can be prepared in advance.
+// The part that reads the web address (ProductBrowser) sits inside <Suspense>.
+export default async function ShopPage({ searchParams }) {
+  const [products, categories] = await Promise.all([getAllProducts(), getCategoriesWithCounts()]);
 
   return (
     <Container className="py-6 md:py-8">
@@ -29,7 +29,7 @@ export default function ShopPage({ searchParams }) {
         stats={getListStats(products)}
         image={{ url: unsplash("1624978960894-bed9218acd39", 1200), alt: "Black wireless headphones with orange accents on a dark background" }}
       />
-      <CategoryPills categories={getCategoriesWithCounts()} totalCount={products.length} />
+      <CategoryPills categories={categories} totalCount={products.length} />
 
       <div className="mt-8 md:mt-10">
         <Suspense fallback={<ShopSkeleton />}>

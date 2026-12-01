@@ -13,13 +13,13 @@ import { getAllProducts, getProductBySlug, getRelatedProducts } from "@/lib/prod
 import { getDiscountPercent } from "@/lib/format";
 
 // Build all 30 product pages in advance.
-export function generateStaticParams() {
-  return getAllProducts().map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getAllProducts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) return {};
   return {
     title: `${product.brand.name} ${product.name}`,
@@ -43,11 +43,11 @@ export default function ProductPage({ params }) {
 
 async function ProductDetails({ params }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) notFound();
 
   const discount = getDiscountPercent(product);
-  const related = getRelatedProducts(product);
+  const related = await getRelatedProducts(product);
 
   return (
     <>

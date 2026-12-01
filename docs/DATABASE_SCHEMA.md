@@ -68,6 +68,7 @@ It becomes an order only at checkout.
 | `slug` | text | required, unique | audio-devices |
 | `description` | text | optional | Headphones, earbuds and speakers |
 | `image_url` | text | optional | https://images.unsplash.com/… |
+| `image_alt` | text | optional | Black wireless headphones on a yellow background |
 | `sort_order` | int | default 0 | 1 |
 | `created_at` | timestamptz | default now() | — |
 
@@ -88,7 +89,7 @@ It becomes an order only at checkout.
 | `short_description` | text | required | Industry-leading noise cancelling… |
 | `description` | text | required | Full paragraph(s) |
 | `highlights` | text[] | list of 3–5 benefit points | {"30-hour battery", …} |
-| `specs` | jsonb | key/value list | {"Battery": "30 hours", "Weight": "250 g"} |
+| `specs` | jsonb | ordered list of [label, value] pairs (a list keeps the order; a jsonb object would not) | [["Battery", "30 hours"], ["Weight", "250 g"]] |
 | `category_id` | uuid | FK → categories, required | — |
 | `brand_id` | uuid | FK → brands, required | — |
 | `price` | int | required, > 0 | 109999 |
@@ -199,6 +200,7 @@ create table public.categories (
   slug        text not null unique,
   description text,
   image_url   text,
+  image_alt   text,
   sort_order  int  not null default 0,
   created_at  timestamptz not null default now()
 );
@@ -397,6 +399,19 @@ $$;
 ### 5.3 Security rules (RLS) — `supabase/policies.sql`
 
 ```sql
+-- Newer Supabase projects do not give the website roles access to new tables
+-- automatically, so we grant it here. RLS policies below still decide WHICH rows.
+grant usage on schema public to anon, authenticated;
+grant select on public.categories, public.brands, public.products, public.product_images, public.reviews
+  to anon, authenticated;
+grant insert, update, delete on public.categories, public.brands, public.products, public.product_images
+  to authenticated;                       -- only admins pass the RLS check
+grant select on public.profiles, public.orders, public.order_items to authenticated;
+grant update on public.orders to authenticated;   -- only admins pass the RLS check
+grant select, insert, delete on public.wishlist_items to authenticated;
+grant insert, delete on public.reviews to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 -- Turn RLS on for every table
 alter table public.categories     enable row level security;
 alter table public.brands         enable row level security;
@@ -460,8 +475,8 @@ grant  execute on function public.place_order(jsonb, jsonb) to authenticated;
 ```
 
 ### 5.4 Seed data — `supabase/seed.sql`
-Generated in Phase 7 from `src/data/categories.js` and `src/data/products.js`, so the website and the
-database contain exactly the same 6 categories, 10 brands and 30 products.
+Generated from `src/data/categories.js`, `brands.js` and `products.js`, so the website and the
+database contain exactly the same 6 categories, 10 brands and 30 products. Run it THIRD.
 
 ### 5.5 Making yourself admin
 After registering on the site, run once in the SQL Editor:

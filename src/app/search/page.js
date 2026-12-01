@@ -53,7 +53,7 @@ async function SearchResults({ searchParams }) {
     return (
       <>
         <SearchForm />
-        <CategoryGrid categories={getAllCategories()} />
+        <CategoryGrid categories={await getAllCategories()} />
       </>
     );
   }

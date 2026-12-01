@@ -10,13 +10,13 @@ import { getAllCategories, getAllProducts, getCategoryBySlug, getProductsByCateg
 import { getCategoriesWithCounts, getListStats } from "@/lib/categoryStats";
 
 // Tell Next.js every category ahead of time, so each category page is built in advance.
-export function generateStaticParams() {
-  return getAllCategories().map((c) => ({ slug: c.slug }));
+export async function generateStaticParams() {
+  return (await getAllCategories()).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const category = getCategoryBySlug(slug);
+  const category = await getCategoryBySlug(slug);
   if (!category) return {};
   return { title: category.name, description: `Shop ${category.description.toLowerCase()} at NEXORA.` };
 }
@@ -45,8 +45,14 @@ export default function CategoryPage({ params, searchParams }) {
 
 async function CategoryContent({ params, searchParams }) {
   const { slug } = await params;
-  const category = getCategoryBySlug(slug);
+  const category = await getCategoryBySlug(slug);
   if (!category) notFound();
+
+  const [categoryProducts, categories, allProducts] = await Promise.all([
+    getProductsByCategory(slug),
+    getCategoriesWithCounts(),
+    getAllProducts(),
+  ]);
 
   return (
     <>
@@ -55,10 +61,10 @@ async function CategoryContent({ params, searchParams }) {
         eyebrow="Category"
         title={category.name}
         text={`${category.description}, picked for quality and everyday use.`}
-        stats={getListStats(getProductsByCategory(slug))}
+        stats={getListStats(categoryProducts)}
         image={category.image}
       />
-      <CategoryPills categories={getCategoriesWithCounts()} activeSlug={slug} totalCount={getAllProducts().length} />
+      <CategoryPills categories={categories} activeSlug={slug} totalCount={allProducts.length} />
 
       <div className="mt-8 md:mt-10">
         <Suspense fallback={<ShopSkeleton />}>

@@ -14,7 +14,7 @@ export default async function ProductBrowser({ searchParams, basePath, categoryS
   const filters = parseFilters(await searchParams);
 
   // Products this page starts from (one category, or everything), narrowed by any search text.
-  const base = (categorySlug ? getProductsByCategory(categorySlug) : getAllProducts()).filter((p) =>
+  const base = (categorySlug ? await getProductsByCategory(categorySlug) : await getAllProducts()).filter((p) =>
     matchesQuery(p, filters.q)
   );
   const products = filterProducts(base, filters);

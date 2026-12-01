@@ -20,9 +20,18 @@ import { getDiscountPercent } from "@/lib/format";
 import { unsplash } from "@/lib/images";
 
 // NEXORA home page (docs/PROJECT_REQUIREMENTS.md, section 4.2).
-export default function HomePage() {
+export default async function HomePage() {
+  // Load everything the page needs at the same time (Promise.all = "wait for all of these").
+  const [categories, featured, newest, bestSellers, brands, gaming] = await Promise.all([
+    getAllCategories(),
+    getFeaturedProducts(),
+    getNewestProducts(8),
+    getBestSellers(8),
+    getAllBrands(),
+    getProductsByCategory("gaming-gear"),
+  ]);
   // Biggest real discount in Gaming Gear, so the promo banner never over-promises.
-  const gamingDeal = Math.max(...getProductsByCategory("gaming-gear").map(getDiscountPercent));
+  const gamingDeal = Math.max(...gaming.map(getDiscountPercent));
 
   return (
     <Container className="space-y-12 py-6 md:space-y-20 md:py-8">
@@ -30,11 +39,11 @@ export default function HomePage() {
 
       <TrustStrip />
 
-      <CategoryGrid categories={getAllCategories()} />
+      <CategoryGrid categories={categories} />
 
       <section>
         <SectionHeading title="Featured Products" href="/shop" />
-        <ProductGrid products={getFeaturedProducts().slice(0, 4)} />
+        <ProductGrid products={featured.slice(0, 4)} />
       </section>
 
       <PromoBanner
@@ -51,12 +60,12 @@ export default function HomePage() {
 
       <ProductShowcase
         tabs={[
-          { label: "New Arrivals", products: getNewestProducts(8) },
-          { label: "Best Sellers", products: getBestSellers(8) },
+          { label: "New Arrivals", products: newest },
+          { label: "Best Sellers", products: bestSellers },
         ]}
       />
 
-      <BrandStrip brands={getAllBrands()} />
+      <BrandStrip brands={brands} />
     </Container>
   );
 }
