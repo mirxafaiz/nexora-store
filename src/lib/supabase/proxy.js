@@ -2,8 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL, isSupabaseConfigured } from "./config";
 
-// Pages that need a logged-in user.
-const PROTECTED = ["/account", "/checkout"];
+// Pages that need a logged-in user. (/admin also checks for the admin role, in lib/admin.js.)
+const PROTECTED = ["/account", "/checkout", "/admin"];
 
 // Pattern from Supabase's official Next.js guide:
 // refresh the login cookies on every request so users don't get logged out.

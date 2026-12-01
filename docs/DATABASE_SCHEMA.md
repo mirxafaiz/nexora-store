@@ -48,7 +48,7 @@ auth.users (managed by Supabase)
 | `products` | The 30 products | Everyone | Admin |
 | `product_images` | 1–3 images per product | Everyone | Admin |
 | `profiles` | Extra user info (name, phone, role) | Owner, Admin | Owner (name/phone only) |
-| `orders` | One row per order | Owner, Admin | Created via `place_order()`; status changed by Admin |
+| `orders` | One row per order | Owner, Admin | Created via `place_order()`; status changed by Admin via `admin_update_order_status()` |
 | `order_items` | Products inside each order | Owner, Admin | Created via `place_order()` |
 | `wishlist_items` | Saved products per user | Owner | Owner |
 | `reviews` | User reviews *(future, not built now)* | Everyone | Owner |
@@ -477,6 +477,15 @@ grant  execute on function public.place_order(jsonb, jsonb) to authenticated;
 ### 5.4 Seed data — `supabase/seed.sql`
 Generated from `src/data/categories.js`, `brands.js` and `products.js`, so the website and the
 database contain exactly the same 6 categories, 10 brands and 30 products. Run it THIRD.
+
+### 5.4b Admin helpers — `supabase/admin.sql` (Phase 9, run FOURTH)
+- Admins may change **only the `status`** column of an order (never totals or addresses).
+- `admin_save_product(p_id, p_product, p_images)`: adds or updates a product **and** its photos in
+  one all-or-nothing step. `p_id = null` means "new product". Specs are sent as ordered pairs.
+- `admin_update_order_status(p_order_id, p_status)`: changes the status. Cancelling puts the items
+  back in stock. Cancelled orders are locked, and delivered orders can't be cancelled.
+- Both run as the calling user (`security invoker`), check `is_admin()` first, and are not callable
+  by logged-out visitors.
 
 ### 5.5 Making yourself admin
 After registering on the site, run once in the SQL Editor:

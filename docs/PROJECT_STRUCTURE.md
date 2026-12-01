@@ -67,10 +67,12 @@ my-store/
 │   │   ├── about/page.js
 │   │   ├── contact/page.js
 │   │   └── admin/                     ← admin dashboard (Phase 9)
-│   │       ├── layout.js              ← admin-only check
-│   │       ├── page.js
-│   │       ├── products/page.js
-│   │       └── orders/page.js
+│   │       ├── layout.js              ← dark side menu (the admin check is in each page)
+│   │       ├── page.js                ← stats, recent orders, low stock
+│   │       ├── products/page.js       ← list + search + delete
+│   │       ├── products/new/page.js
+│   │       ├── products/[id]/edit/page.js
+│   │       └── orders/page.js         ← status tabs + status updates
 │   │
 │   ├── components/                    ← REUSABLE building blocks
 │   │   ├── layout/
