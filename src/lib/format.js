@@ -24,3 +24,13 @@ export function getStockStatus(stockQuantity) {
   if (stockQuantity <= 5) return { label: `Only ${stockQuantity} left`, inStock: true, low: true };
   return { label: "In stock", inStock: true, low: false };
 }
+
+// "2026-12-01T10:00:00Z" → "1 Dec 2026"
+export function formatDate(value) {
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }).format(new Date(value));
+}
+
+// 1001 → "NX-1001"
+export function formatOrderNumber(number) {
+  return `NX-${number}`;
+}
