@@ -36,6 +36,8 @@ export const metadata = {
     type: "website",
     locale: "en_PK",
   },
+  // Large picture preview on X/Twitter. The image itself is app/opengraph-image.png.
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }) {

@@ -270,3 +270,27 @@ Tailwind v4 is configured **inside `globals.css`** with `@theme` (there is no `t
 
 After this, classes like `bg-brand`, `text-ship-gray` and `font-display` work automatically.
 The default dark-mode block will be removed because the reference uses one fixed look (light store + dark panels).
+
+## 9. Polish rules (check before publishing)
+
+Seventeen finishing rules, added December 2026. Every new page and component should follow them.
+
+| # | Rule | How NEXORA does it |
+|---|---|---|
+| 1 | Fewer alignment lines | Content shares the same left edges and grid; no decorative offsets (the About collage is a clean 2×2 grid). |
+| 2 | Meta tags + preview image | Every page has a title and description. `app/opengraph-image.png` (1200×630) is the default share image; products and categories use their own photo. |
+| 3 | 24 fps or more | Only CSS transitions (smooth at the screen's refresh rate); no GIFs or choppy animations. |
+| 4 | All shades the same hue | Greys are transparent versions of one black (`ink/10`, `ink/15`, `white/70`) plus the fixed brand palette. |
+| 5 | Buttons on one line | `Button` uses `whitespace-nowrap`; button labels never wrap. |
+| 6 | Eased gradients | Glows (`glow-panel`) and photo fades (`fade-bottom`, `fade-left-35`, `fade-left-30`) use eased colour stops, so there is no visible edge. |
+| 7 | Slashed zeros in code | `code`, `kbd`, `samp`, `pre` use `slashed-zero`. Orbitron (order numbers) already has a slashed zero. |
+| 8 | Fade overlaps as a group | Fade the whole block (slide, menu, drawer), never its overlapping children one by one. |
+| 9 | Highlights stick out | Selected text is brand orange with white text (`::selection`). |
+| 10 | Use the design system | Only the colour tokens in section 2 and the components in section 6; no raw hex or Tailwind palette colours in components. |
+| 11 | Keep the focus ring | Never remove focus outlines; `:focus-visible` shows a 2px brand outline everywhere. |
+| 12 | Nothing scrolls sideways | Test every page at 320–375px; give flex/grid children `min-w-0` when they hold long content. |
+| 13 | No thin small text | Minimum 12px (`text-xs`); no light/thin weights for small text. |
+| 14 | Urgency in words | Say it: "Only 3 left", "Out of stock"; never colour alone. |
+| 15 | Full screens in svh | For full-height sections use `h-svh` / `min-h-svh`, never `h-screen` / `100vh` (mobile browser bars). |
+| 16 | Tint shadows on colour | Shadows under coloured elements take that colour (primary button: orange shadow; card button: `hover:shadow-brand/40`). |
+| 17 | Hang the quote marks | `hanging-punctuation` is on; a quote that starts a paragraph keeps the text edge straight. |

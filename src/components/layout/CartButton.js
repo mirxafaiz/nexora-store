@@ -12,7 +12,7 @@ export default function CartButton({ className = "" }) {
     <Link href="/cart" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`} className={`relative ${className}`}>
       <ShoppingBag size={20} strokeWidth={1.75} />
       {count > 0 && (
-        <span className="absolute right-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-brand px-1 text-[10px] font-bold text-white">
+        <span className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-brand px-1 text-xs font-bold text-white">
           {count > 99 ? "99+" : count}
         </span>
       )}

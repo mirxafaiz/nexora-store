@@ -26,14 +26,15 @@ async function Dashboard() {
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard dark label="Revenue" value={formatPrice(revenue)} hint={`From ${counted.length} ${counted.length === 1 ? "order" : "orders"} (cancelled not counted)`} icon={Wallet} />
         <StatCard label="Orders" value={orders.length} hint={`${pending} waiting to be processed`} icon={ReceiptText} />
         <StatCard label="Products" value={products.length} hint={`${live} live · ${products.length - live} hidden`} icon={Package} />
         <StatCard label="Customers" value={customerCount} hint="Registered accounts" icon={Users} />
       </div>
 
-      <div className="mt-8 grid gap-6 xl:grid-cols-[1.6fr_1fr]">
+      {/* grid-cols-1 = one column that may shrink, so long names truncate instead of widening the page */}
+      <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[1.6fr_1fr]">
         <section className="rounded-2xl border border-ink/10 p-5 md:p-6">
           <PanelTitle title="Recent orders" href="/admin/orders" />
           {orders.length === 0 ? (

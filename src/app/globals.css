@@ -24,10 +24,104 @@
   --font-display: var(--font-orbitron), ui-sans-serif, sans-serif;
 }
 
-/* Black panel with the orange corner glow from the reference design */
+/*
+  Black panel with the orange corner glow from the reference design.
+  The glows use "eased" colour stops: instead of fading in a straight line
+  (which leaves a visible edge where the glow stops), the strength drops quickly
+  at first and then very gently, so the glow melts into the black.
+*/
 @utility glow-panel {
   background:
-    radial-gradient(circle at 0% 100%, rgb(254 90 69 / 0.35), transparent 45%),
-    radial-gradient(circle at 100% 0%, rgb(253 129 76 / 0.25), transparent 40%),
+    radial-gradient(
+      circle at 0% 100%,
+      rgb(254 90 69 / 0.35) 0%, rgb(254 90 69 / 0.258) 8.6%, rgb(254 90 69 / 0.189) 15.3%,
+      rgb(254 90 69 / 0.134) 21.1%, rgb(254 90 69 / 0.097) 25.4%, rgb(254 90 69 / 0.068) 29.2%,
+      rgb(254 90 69 / 0.044) 32.9%, rgb(254 90 69 / 0.026) 36.1%, rgb(254 90 69 / 0.015) 38.7%,
+      rgb(254 90 69 / 0.007) 41%, rgb(254 90 69 / 0) 45%
+    ),
+    radial-gradient(
+      circle at 100% 0%,
+      rgb(253 129 76 / 0.25) 0%, rgb(253 129 76 / 0.184) 7.6%, rgb(253 129 76 / 0.135) 13.6%,
+      rgb(253 129 76 / 0.096) 18.8%, rgb(253 129 76 / 0.07) 22.6%, rgb(253 129 76 / 0.049) 26%,
+      rgb(253 129 76 / 0.032) 29.2%, rgb(253 129 76 / 0.019) 32.1%, rgb(253 129 76 / 0.011) 34.4%,
+      rgb(253 129 76 / 0.005) 36.4%, rgb(253 129 76 / 0) 40%
+    ),
     #000000;
+}
+
+/*
+  Eased photo fades (same idea as above) for the hero slider and promo banners.
+  fade-bottom: photo is solid down to 60%, then melts away at the bottom.
+  fade-left-35 / fade-left-30: photo melts in from the left over the first 35% / 30%,
+  and its top and bottom edges melt away too (no visible photo rectangle on the black panel).
+*/
+@utility fade-bottom {
+  mask-image: linear-gradient(
+    to bottom,
+    #000 60%, rgb(0 0 0 / 0.738) 67.6%, rgb(0 0 0 / 0.541) 73.6%, rgb(0 0 0 / 0.382) 78.8%,
+    rgb(0 0 0 / 0.278) 82.6%, rgb(0 0 0 / 0.194) 86%, rgb(0 0 0 / 0.126) 89.2%,
+    rgb(0 0 0 / 0.075) 92.1%, rgb(0 0 0 / 0.042) 94.4%, rgb(0 0 0 / 0.021) 96.4%, transparent 100%
+  );
+}
+@utility fade-left-35 {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%, rgb(0 0 0 / 0.262) 6.7%, rgb(0 0 0 / 0.459) 11.9%, rgb(0 0 0 / 0.618) 16.4%,
+    rgb(0 0 0 / 0.722) 19.8%, rgb(0 0 0 / 0.806) 22.8%, rgb(0 0 0 / 0.874) 25.6%,
+    rgb(0 0 0 / 0.925) 28.1%, rgb(0 0 0 / 0.958) 30.1%, rgb(0 0 0 / 0.979) 31.9%, #000 35%
+  ),
+  linear-gradient(
+    to bottom,
+    transparent 0%, rgb(0 0 0 / 0.459) 4%, rgb(0 0 0 / 0.806) 8%, rgb(0 0 0 / 0.958) 12%, #000 16%,
+    #000 84%, rgb(0 0 0 / 0.958) 88%, rgb(0 0 0 / 0.806) 92%, rgb(0 0 0 / 0.459) 96%, transparent 100%
+  );
+  /* keep only where BOTH fades are solid */
+  mask-composite: intersect;
+}
+@utility fade-left-30 {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%, rgb(0 0 0 / 0.262) 5.7%, rgb(0 0 0 / 0.459) 10.2%, rgb(0 0 0 / 0.618) 14.1%,
+    rgb(0 0 0 / 0.722) 16.9%, rgb(0 0 0 / 0.806) 19.5%, rgb(0 0 0 / 0.874) 21.9%,
+    rgb(0 0 0 / 0.925) 24.1%, rgb(0 0 0 / 0.958) 25.8%, rgb(0 0 0 / 0.979) 27.3%, #000 30%
+  ),
+  linear-gradient(
+    to bottom,
+    transparent 0%, rgb(0 0 0 / 0.459) 4%, rgb(0 0 0 / 0.806) 8%, rgb(0 0 0 / 0.958) 12%, #000 16%,
+    #000 84%, rgb(0 0 0 / 0.958) 88%, rgb(0 0 0 / 0.806) 92%, rgb(0 0 0 / 0.459) 96%, transparent 100%
+  );
+  /* keep only where BOTH fades are solid */
+  mask-composite: intersect;
+}
+
+/* ---------- Site-wide polish (see "Polish rules" in docs/DESIGN_SYSTEM.md) ---------- */
+@layer base {
+  /* Quote marks at the start of a line hang outside the text edge (supported by Safari; others ignore it) */
+  html {
+    hanging-punctuation: first allow-end last;
+  }
+
+  /* Selected text uses the brand colour instead of the browser's default blue */
+  ::selection {
+    background-color: var(--color-brand);
+    color: #fff;
+  }
+
+  /*
+    Keep the focus ring: every link, button and field shows a clear orange ring
+    when reached with the keyboard (Tab), on light AND dark backgrounds.
+    Elements with their own ring (form fields, product cards) still use theirs.
+  */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  /* Code and numbers in code-like places use a slashed zero, so 0 and O can't be confused */
+  code,
+  kbd,
+  samp,
+  pre {
+    font-variant-numeric: slashed-zero;
+  }
 }

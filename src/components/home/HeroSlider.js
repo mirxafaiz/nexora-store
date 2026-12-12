@@ -55,7 +55,7 @@ export default function HeroSlider({ slides }) {
                   fill
                   preload={index === 0}
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover [mask-image:linear-gradient(to_bottom,black_60%,transparent)] md:[mask-image:linear-gradient(to_right,transparent,black_35%)]"
+                  className="object-cover fade-bottom md:fade-left-35"
                 />
               </div>
 

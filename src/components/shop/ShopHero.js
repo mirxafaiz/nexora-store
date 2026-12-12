@@ -19,7 +19,7 @@ export default function ShopHero({ breadcrumbs, eyebrow, title, text, stats, ima
           <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-6">
             {stats.map((s) => (
               <div key={s.label}>
-                <dt className="text-[11px] font-semibold uppercase tracking-widest text-white/50">{s.label}</dt>
+                <dt className="text-xs font-semibold uppercase tracking-widest text-white/70">{s.label}</dt>
                 <dd className="mt-1 font-display text-lg font-bold md:text-xl">{s.value}</dd>
               </div>
             ))}

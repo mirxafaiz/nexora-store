@@ -23,7 +23,7 @@ export default function PromoBanner({ eyebrow, headline, bigText, text, cta, ima
             alt={image.alt}
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover md:[mask-image:linear-gradient(to_right,transparent,black_30%)]"
+            className="object-cover md:fade-left-30"
           />
         </div>
       </div>

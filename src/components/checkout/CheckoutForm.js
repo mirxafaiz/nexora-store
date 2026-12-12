@@ -113,7 +113,7 @@ export default function CheckoutForm({ profile }) {
             <li key={item.slug} className="flex items-center gap-3">
               <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-white">
                 <Image src={item.image.url} alt="" fill sizes="56px" className="object-cover" />
-                <span className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-[10px] font-bold text-white">
+                <span className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-xs font-bold text-white">
                   {item.quantity}
                 </span>
               </div>

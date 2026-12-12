@@ -5,7 +5,7 @@ import Container from "@/components/ui/Container";
 // Thin black strip above the header (from the reference design).
 export default function TopBar() {
   return (
-    <div className="bg-ink text-[11px] font-semibold uppercase tracking-widest text-white/70">
+    <div className="bg-ink text-xs font-semibold uppercase tracking-widest text-white/70">
       <Container className="flex h-9 items-center justify-center lg:justify-between">
         <span className="hidden items-center gap-2 lg:flex">
           <Globe size={14} strokeWidth={1.75} aria-hidden="true" />

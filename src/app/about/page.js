@@ -57,8 +57,8 @@ export default async function AboutPage() {
         </div>
 
         <ul className="grid grid-cols-2 gap-3 sm:gap-4" aria-label="Some of our categories">
-          {categories.slice(0, 4).map((c, i) => (
-            <li key={c.slug} className={`relative aspect-square overflow-hidden rounded-2xl bg-white/5 ${i % 2 ? "translate-y-6" : ""}`}>
+          {categories.slice(0, 4).map((c) => (
+            <li key={c.slug} className="relative aspect-square overflow-hidden rounded-2xl bg-white/5">
               <Image src={c.image.url} alt={c.image.alt} fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
             </li>
           ))}

@@ -18,7 +18,12 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const category = await getCategoryBySlug(slug);
   if (!category) return {};
-  return { title: category.name, description: `Shop ${category.description.toLowerCase()} at NEXORA.` };
+  return {
+    title: category.name,
+    description: `Shop ${category.description.toLowerCase()} at NEXORA.`,
+    // Shared links show the category's photo (products already show their own photo)
+    openGraph: { images: [{ url: category.image.url, alt: category.image.alt }] },
+  };
 }
 
 // /category/audio-devices etc.

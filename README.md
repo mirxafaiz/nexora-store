@@ -4,7 +4,7 @@ A full-stack e-commerce website for electronics and gadgets, built as a universi
 Customers can browse, search, add to cart, check out with Cash on Delivery and track their orders.
 Admins manage products, stock, orders and contact messages from a dashboard.
 
-> **Live demo:** _add your Vercel link here after deploying_
+> **Live demo:** <https://nexora-store-umber.vercel.app>
 >
 > NEXORA is a demo store: the brands are made up and orders are not delivered.
 
@@ -50,8 +50,8 @@ You need **Node.js 20.9 or newer** and a free **Supabase** account.
 
 1. **Get the code and install packages**
    ```bash
-   git clone https://github.com/<your-username>/my-store.git
-   cd my-store
+   git clone https://github.com/mirxafaiz/nexora-store.git
+   cd nexora-store
    npm install
    ```
 

@@ -8,7 +8,7 @@ function Section({ title, children }) {
   return (
     <fieldset className="border-b border-ink/10 py-5 first:pt-0 last:border-b-0 last:pb-0">
       <legend className="sr-only">{title}</legend>
-      <p aria-hidden="true" className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-ship-gray">
+      <p aria-hidden="true" className="mb-4 text-xs font-semibold uppercase tracking-widest text-ship-gray">
         {title}
       </p>
       <div className="space-y-1">{children}</div>
@@ -33,7 +33,7 @@ function OptionRow({ type, name, checked, onChange, label, count }) {
       />
       <span className="flex-1">{label}</span>
       {count !== undefined && (
-        <span className="grid h-5 min-w-6 place-items-center rounded-full bg-alabaster px-1.5 text-[11px] font-semibold text-ship-gray">
+        <span className="grid h-5 min-w-6 place-items-center rounded-full bg-alabaster px-1.5 text-xs font-semibold text-ship-gray">
           {count}
         </span>
       )}

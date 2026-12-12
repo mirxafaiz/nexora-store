@@ -31,6 +31,8 @@ export default function ProductCard({ product, imageSizes }) {
         <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
           {discount > 0 && <Badge>-{discount}%</Badge>}
           {!stock.inStock && <Badge variant="dark">Out of stock</Badge>}
+          {/* Urgency in words, not just colour: "Only 3 left" */}
+          {stock.low && <Badge variant="light">{stock.label}</Badge>}
         </div>
 
         <ProductCardActions product={product} />
