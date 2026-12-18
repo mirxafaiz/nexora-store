@@ -7,10 +7,12 @@ import ShopSkeleton from "@/components/shop/ShopSkeleton";
 import CategoryGrid from "@/components/home/CategoryGrid";
 import { getAllCategories } from "@/lib/products";
 import { parseFilters } from "@/lib/filters";
+import { NOINDEX } from "@/lib/site";
 
 export const metadata = {
   title: "Search",
   description: "Search NEXORA products by name, brand or category.",
+  robots: NOINDEX,
 };
 
 // A plain HTML form: pressing Enter loads /search?q=your+words (works even without JavaScript).

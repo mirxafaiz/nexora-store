@@ -1,7 +1,8 @@
 import AuthShell from "@/components/auth/AuthShell";
 import ForgotPasswordForm from "@/components/auth/ForgotPasswordForm";
+import { NOINDEX } from "@/lib/site";
 
-export const metadata = { title: "Forgot Password" };
+export const metadata = { title: "Forgot Password", robots: NOINDEX };
 
 export default function ForgotPasswordPage() {
   return (

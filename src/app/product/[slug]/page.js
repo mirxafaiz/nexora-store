@@ -11,6 +11,7 @@ import ProductGrid from "@/components/product/ProductGrid";
 import ProductPageSkeleton from "@/components/product/ProductPageSkeleton";
 import { getAllProducts, getProductBySlug, getRelatedProducts } from "@/lib/products";
 import { getDiscountPercent } from "@/lib/format";
+import { OPEN_GRAPH_DEFAULTS } from "@/lib/site";
 
 // Build all 30 product pages in advance.
 export async function generateStaticParams() {
@@ -20,11 +21,16 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
-  if (!product) return {};
+  if (!product) notFound();
+  const title = `${product.brand.name} ${product.name}`;
+  const url = `/product/${product.slug}`;
+  const image = { url: product.images[0].url, alt: product.images[0].alt };
   return {
-    title: `${product.brand.name} ${product.name}`,
+    title,
     description: product.shortDescription,
-    openGraph: { images: [product.images[0].url] },
+    alternates: { canonical: url },
+    openGraph: { ...OPEN_GRAPH_DEFAULTS, title, description: product.shortDescription, url, images: [image] },
+    twitter: { card: "summary_large_image", images: [image] },
   };
 }
 

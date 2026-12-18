@@ -8,6 +8,7 @@ import ProductBrowser from "@/components/shop/ProductBrowser";
 import ShopSkeleton from "@/components/shop/ShopSkeleton";
 import { getAllCategories, getAllProducts, getCategoryBySlug, getProductsByCategory } from "@/lib/products";
 import { getCategoriesWithCounts, getListStats } from "@/lib/categoryStats";
+import { OPEN_GRAPH_DEFAULTS } from "@/lib/site";
 
 // Tell Next.js every category ahead of time, so each category page is built in advance.
 export async function generateStaticParams() {
@@ -17,12 +18,15 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const category = await getCategoryBySlug(slug);
-  if (!category) return {};
+  if (!category) notFound();
+  const url = `/category/${category.slug}`;
+  const image = { url: category.image.url, alt: category.image.alt };
   return {
     title: category.name,
     description: `Shop ${category.description.toLowerCase()} at NEXORA.`,
-    // Shared links show the category's photo (products already show their own photo)
-    openGraph: { images: [{ url: category.image.url, alt: category.image.alt }] },
+    alternates: { canonical: url },
+    openGraph: { ...OPEN_GRAPH_DEFAULTS, url, images: [image] },
+    twitter: { card: "summary_large_image", images: [image] },
   };
 }
 

@@ -11,6 +11,7 @@ import { unsplash } from "@/lib/images";
 export const metadata = {
   title: "Shop All Products",
   description: "Browse all NEXORA gadgets: audio, wearables, charging, gaming, computer accessories and smart home.",
+  alternates: { canonical: "/shop" },
 };
 
 // /shop: every product, with filters and sorting.

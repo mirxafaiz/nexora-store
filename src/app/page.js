@@ -19,6 +19,10 @@ import {
 import { getDiscountPercent } from "@/lib/format";
 import { unsplash } from "@/lib/images";
 
+export const metadata = {
+  alternates: { canonical: "/" },
+};
+
 // NEXORA home page (docs/PROJECT_REQUIREMENTS.md, section 4.2).
 export default async function HomePage() {
   // Load everything the page needs at the same time (Promise.all = "wait for all of these").

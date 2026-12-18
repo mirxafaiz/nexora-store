@@ -3,8 +3,9 @@ import AuthShell from "@/components/auth/AuthShell";
 import AuthFormSkeleton from "@/components/auth/AuthFormSkeleton";
 import RegisterForm from "@/components/auth/RegisterForm";
 import { safeNext } from "@/lib/auth";
+import { NOINDEX } from "@/lib/site";
 
-export const metadata = { title: "Create Account" };
+export const metadata = { title: "Create Account", robots: NOINDEX };
 
 async function RegisterContent({ searchParams }) {
   const params = await searchParams;

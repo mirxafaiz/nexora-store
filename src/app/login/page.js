@@ -3,8 +3,9 @@ import AuthShell from "@/components/auth/AuthShell";
 import AuthFormSkeleton from "@/components/auth/AuthFormSkeleton";
 import LoginForm from "@/components/auth/LoginForm";
 import { safeNext } from "@/lib/auth";
+import { NOINDEX } from "@/lib/site";
 
-export const metadata = { title: "Log In" };
+export const metadata = { title: "Log In", robots: NOINDEX };
 
 // Reads ?next=/checkout from the address, so it sits inside <Suspense>.
 async function LoginContent({ searchParams }) {

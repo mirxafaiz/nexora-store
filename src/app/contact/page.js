@@ -8,6 +8,7 @@ import { formatPrice } from "@/lib/format";
 export const metadata = {
   title: "Contact Us",
   description: "Questions about an order, delivery or a product? Send NEXORA a message.",
+  alternates: { canonical: "/contact" },
 };
 
 const details = [

@@ -10,6 +10,7 @@ import { getAllBrands, getAllCategories, getAllProducts } from "@/lib/products";
 export const metadata = {
   title: "About Us",
   description: "NEXORA is a Pakistan-based online store for carefully chosen gadgets: audio, wearables, charging, gaming and smart home.",
+  alternates: { canonical: "/about" },
 };
 
 const values = [

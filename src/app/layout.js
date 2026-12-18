@@ -5,7 +5,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Providers from "@/context/Providers";
 import CartToast from "@/components/cart/CartToast";
-import { SITE_URL } from "@/lib/site";
+import { OPEN_GRAPH_DEFAULTS, SITE_URL } from "@/lib/site";
 
 // Body font: used for almost all text (headings, paragraphs, buttons).
 const montserrat = Montserrat({
@@ -31,11 +31,7 @@ export const metadata = {
   description:
     "Shop audio devices, smart wearables, chargers, gaming gear, computer accessories and smart home gadgets at NEXORA.",
   // What WhatsApp, LinkedIn etc. show when someone shares a link.
-  openGraph: {
-    siteName: "NEXORA",
-    type: "website",
-    locale: "en_PK",
-  },
+  openGraph: OPEN_GRAPH_DEFAULTS,
   // Large picture preview on X/Twitter. The image itself is app/opengraph-image.png.
   twitter: { card: "summary_large_image" },
 };
