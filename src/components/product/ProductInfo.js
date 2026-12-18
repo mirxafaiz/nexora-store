@@ -66,6 +66,12 @@ export default function ProductInfo({ product }) {
           </li>
         ))}
       </ul>
+      <Link
+        href="/shipping-returns"
+        className="mt-3 inline-block text-sm font-semibold text-ship-gray underline-offset-4 hover:text-brand hover:underline"
+      >
+        Delivery, returns and warranty details
+      </Link>
     </div>
   );
 }

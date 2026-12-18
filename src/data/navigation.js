@@ -16,5 +16,6 @@ export const accountLinks = [
 export const companyLinks = [
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
+  { label: "Shipping & Returns", href: "/shipping-returns" },
   { label: "Shop All Products", href: "/shop" },
 ];

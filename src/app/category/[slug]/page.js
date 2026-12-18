@@ -10,6 +10,8 @@ import { getAllCategories, getAllProducts, getCategoryBySlug, getProductsByCateg
 import { getCategoriesWithCounts, getListStats } from "@/lib/categoryStats";
 import { OPEN_GRAPH_DEFAULTS } from "@/lib/site";
 import JsonLd from "@/components/seo/JsonLd";
+import CategoryGuide from "@/components/shop/CategoryGuide";
+import { categoryContent } from "@/data/categoryContent";
 import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonld";
 
 // Tell Next.js every category ahead of time, so each category page is built in advance.
@@ -25,7 +27,7 @@ export async function generateMetadata({ params }) {
   const image = { url: category.image.url, alt: category.image.alt };
   return {
     title: category.name,
-    description: `Shop ${category.description.toLowerCase()} at NEXORA.`,
+    description: categoryContent[category.slug]?.metaDescription ?? `Shop ${category.description.toLowerCase()} at NEXORA.`,
     alternates: { canonical: url },
     openGraph: { ...OPEN_GRAPH_DEFAULTS, url, images: [image] },
     twitter: { card: "summary_large_image", images: [image] },
@@ -86,6 +88,8 @@ async function CategoryContent({ params, searchParams }) {
           <ProductBrowser searchParams={searchParams} basePath={`/category/${slug}`} categorySlug={slug} />
         </Suspense>
       </div>
+
+      <CategoryGuide category={category} products={categoryProducts} />
     </>
   );
 }

@@ -1,4 +1,6 @@
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from "@/lib/shipping";
+import { DELIVERY_DAYS_RANGE, RETURN_DAYS } from "@/data/policies";
 
 const CONTEXT = "https://schema.org";
 
@@ -14,7 +16,7 @@ const RETURN_POLICY = {
   "@type": "MerchantReturnPolicy",
   applicableCountry: "PK",
   returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-  merchantReturnDays: 7,
+  merchantReturnDays: RETURN_DAYS,
 };
 
 export function organizationJsonLd() {
@@ -64,6 +66,40 @@ export function breadcrumbJsonLd(items, currentPath) {
   };
 }
 
+function shippingDetailsFor(price) {
+  return {
+    "@type": "OfferShippingDetails",
+    shippingRate: {
+      "@type": "MonetaryAmount",
+      value: price >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE,
+      currency: "PKR",
+    },
+    shippingDestination: { "@type": "DefinedRegion", addressCountry: "PK" },
+    deliveryTime: {
+      "@type": "ShippingDeliveryTime",
+      handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+      transitTime: {
+        "@type": "QuantitativeValue",
+        minValue: DELIVERY_DAYS_RANGE.min,
+        maxValue: DELIVERY_DAYS_RANGE.max,
+        unitCode: "DAY",
+      },
+    },
+  };
+}
+
+export function faqJsonLd(faqs) {
+  return {
+    "@context": CONTEXT,
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+}
+
 export function productJsonLd(product) {
   const url = absoluteUrl(`/product/${product.slug}`);
   const price = product.discountPrice ?? product.price;
@@ -94,6 +130,7 @@ export function productJsonLd(product) {
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@id": ORGANIZATION_ID },
       hasMerchantReturnPolicy: RETURN_POLICY,
+      shippingDetails: shippingDetailsFor(price),
     },
   };
 }

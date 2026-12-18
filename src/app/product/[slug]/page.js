@@ -10,7 +10,7 @@ import ProductTabs from "@/components/product/ProductTabs";
 import ProductGrid from "@/components/product/ProductGrid";
 import ProductPageSkeleton from "@/components/product/ProductPageSkeleton";
 import { getAllProducts, getProductBySlug, getRelatedProducts } from "@/lib/products";
-import { getDiscountPercent } from "@/lib/format";
+import { formatPrice, getDiscountPercent, getFinalPrice } from "@/lib/format";
 import { OPEN_GRAPH_DEFAULTS } from "@/lib/site";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, productJsonLd } from "@/lib/jsonld";
@@ -27,11 +27,12 @@ export async function generateMetadata({ params }) {
   const title = `${product.brand.name} ${product.name}`;
   const url = `/product/${product.slug}`;
   const image = { url: product.images[0].url, alt: product.images[0].alt };
+  const description = `${product.shortDescription} Buy the ${title} for ${formatPrice(getFinalPrice(product))} at NEXORA with Cash on Delivery and 7-day returns.`;
   return {
     title,
-    description: product.shortDescription,
+    description,
     alternates: { canonical: url },
-    openGraph: { ...OPEN_GRAPH_DEFAULTS, title, description: product.shortDescription, url, images: [image] },
+    openGraph: { ...OPEN_GRAPH_DEFAULTS, title, description, url, images: [image] },
     twitter: { card: "summary_large_image", images: [image] },
   };
 }

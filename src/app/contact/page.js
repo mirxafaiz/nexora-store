@@ -2,8 +2,9 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Container from "@/components/ui/Container";
 import PageHeader from "@/components/ui/PageHeader";
 import ContactForm from "@/components/contact/ContactForm";
-import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from "@/lib/shipping";
-import { formatPrice } from "@/lib/format";
+import Link from "next/link";
+import FaqList from "@/components/ui/FaqList";
+import { getFaqs } from "@/data/policies";
 
 export const metadata = {
   title: "Contact Us",
@@ -18,16 +19,7 @@ const details = [
   { icon: Clock, label: "Support hours", value: "Mon–Sat, 10am – 7pm" },
 ];
 
-// Answers use the same numbers as the rest of the shop (lib/shipping.js).
-const faqs = [
-  {
-    q: "How much is delivery?",
-    a: `Delivery is free on orders of ${formatPrice(FREE_SHIPPING_THRESHOLD)} or more. Smaller orders pay ${formatPrice(SHIPPING_FEE)}.`,
-  },
-  { q: "How do I pay?", a: "Cash on Delivery: you pay the courier when your order arrives." },
-  { q: "Can I return a product?", a: "Yes, within 7 days if it's unused and in its original box." },
-  { q: "Is there a warranty?", a: "Every product comes with a 1-year warranty against manufacturing faults." },
-];
+const faqs = getFaqs(["delivery-cost", "payment", "returns", "warranty"]);
 
 export default function ContactPage() {
   return (
@@ -65,19 +57,12 @@ export default function ContactPage() {
 
           <section className="rounded-3xl border border-ink/10 p-6 md:p-8">
             <h2 className="text-lg font-bold">Quick answers</h2>
-            <div className="mt-4 divide-y divide-ink/10">
-              {faqs.map(({ q, a }) => (
-                <details key={q} className="group py-3">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
-                    {q}
-                    <span className="text-xl leading-none text-brand transition-transform group-open:rotate-45" aria-hidden="true">
-                      +
-                    </span>
-                  </summary>
-                  <p className="mt-2 text-sm leading-relaxed text-ship-gray">{a}</p>
-                </details>
-              ))}
+            <div className="mt-4">
+              <FaqList faqs={faqs} />
             </div>
+            <Link href="/shipping-returns" className="mt-4 inline-block text-sm font-semibold text-brand hover:underline">
+              All delivery and returns details
+            </Link>
           </section>
         </div>
 
