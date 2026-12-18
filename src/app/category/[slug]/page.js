@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const category = await getCategoryBySlug(slug);
-  if (!category) notFound();
+  if (!category) return {};
   const url = `/category/${category.slug}`;
   const image = { url: category.image.url, alt: category.image.alt };
   return {

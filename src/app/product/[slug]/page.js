@@ -21,7 +21,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
-  if (!product) notFound();
+  if (!product) return {};
   const title = `${product.brand.name} ${product.name}`;
   const url = `/product/${product.slug}`;
   const image = { url: product.images[0].url, alt: product.images[0].alt };
