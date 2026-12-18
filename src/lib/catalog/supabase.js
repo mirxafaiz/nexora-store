@@ -32,6 +32,7 @@ const mapProduct = (row) => ({
   reviewCount: row.review_count,
   isFeatured: row.is_featured,
   createdAt: row.created_at.slice(0, 10),
+  updatedAt: row.updated_at?.slice(0, 10) ?? row.created_at.slice(0, 10),
   images: [...(row.product_images ?? [])]
     .sort((a, b) => a.sort_order - b.sort_order)
     .map((img) => ({ url: img.url, alt: img.alt_text })),

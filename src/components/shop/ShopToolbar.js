@@ -46,6 +46,7 @@ export default function ShopToolbar({ total, filterProps }) {
         <label className="flex min-w-0 items-center gap-2 text-sm">
           <span className="hidden text-ship-gray sm:inline">Sort by</span>
           <select
+            aria-label="Sort products"
             value={filters.sort}
             onChange={changeSort}
             className="h-10 min-w-0 cursor-pointer rounded-full border border-ink/10 bg-white px-4 text-sm font-semibold hover:border-ink focus-visible:outline-2 focus-visible:outline-brand"

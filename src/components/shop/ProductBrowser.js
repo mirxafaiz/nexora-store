@@ -42,7 +42,10 @@ export default async function ProductBrowser({ searchParams, basePath, categoryS
         <ActiveFilters basePath={basePath} filters={filters} brandOptions={brandOptions} />
 
         {products.length > 0 ? (
-          <ProductGrid products={products} withSidebar />
+          <>
+            <h2 className="sr-only">Products</h2>
+            <ProductGrid products={products} withSidebar />
+          </>
         ) : (
           <div className="flex flex-col items-center rounded-3xl bg-alabaster px-6 py-16 text-center">
             <SearchX size={40} strokeWidth={1.5} className="text-ship-gray" aria-hidden="true" />
