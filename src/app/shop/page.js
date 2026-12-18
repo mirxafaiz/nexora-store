@@ -7,6 +7,8 @@ import ShopSkeleton from "@/components/shop/ShopSkeleton";
 import { getAllProducts } from "@/lib/products";
 import { getCategoriesWithCounts, getListStats } from "@/lib/categoryStats";
 import { unsplash } from "@/lib/images";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonld";
 
 export const metadata = {
   title: "Shop All Products",
@@ -20,10 +22,13 @@ export const metadata = {
 export default async function ShopPage({ searchParams }) {
   const [products, categories] = await Promise.all([getAllProducts(), getCategoriesWithCounts()]);
 
+  const breadcrumbs = [{ label: "Home", href: "/" }, { label: "Shop" }];
+
   return (
     <Container className="py-6 md:py-8">
+      <JsonLd data={[breadcrumbJsonLd(breadcrumbs, "/shop"), itemListJsonLd("Shop All Products", "/shop", products)]} />
       <ShopHero
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Shop" }]}
+        breadcrumbs={breadcrumbs}
         eyebrow="NEXORA Store"
         title="Shop All Products"
         text="Modern technology for smarter living. Filter by brand, price and availability."

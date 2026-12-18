@@ -9,6 +9,8 @@ import ShopSkeleton from "@/components/shop/ShopSkeleton";
 import { getAllCategories, getAllProducts, getCategoryBySlug, getProductsByCategory } from "@/lib/products";
 import { getCategoriesWithCounts, getListStats } from "@/lib/categoryStats";
 import { OPEN_GRAPH_DEFAULTS } from "@/lib/site";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/jsonld";
 
 // Tell Next.js every category ahead of time, so each category page is built in advance.
 export async function generateStaticParams() {
@@ -63,10 +65,14 @@ async function CategoryContent({ params, searchParams }) {
     getAllProducts(),
   ]);
 
+  const path = `/category/${slug}`;
+  const breadcrumbs = [{ label: "Home", href: "/" }, { label: "Shop", href: "/shop" }, { label: category.name }];
+
   return (
     <>
+      <JsonLd data={[breadcrumbJsonLd(breadcrumbs, path), itemListJsonLd(category.name, path, categoryProducts)]} />
       <ShopHero
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Shop", href: "/shop" }, { label: category.name }]}
+        breadcrumbs={breadcrumbs}
         eyebrow="Category"
         title={category.name}
         text={`${category.description}, picked for quality and everyday use.`}

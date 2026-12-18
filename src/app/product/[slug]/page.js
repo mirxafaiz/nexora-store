@@ -12,6 +12,8 @@ import ProductPageSkeleton from "@/components/product/ProductPageSkeleton";
 import { getAllProducts, getProductBySlug, getRelatedProducts } from "@/lib/products";
 import { getDiscountPercent } from "@/lib/format";
 import { OPEN_GRAPH_DEFAULTS } from "@/lib/site";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, productJsonLd } from "@/lib/jsonld";
 
 // Build all 30 product pages in advance.
 export async function generateStaticParams() {
@@ -55,15 +57,16 @@ async function ProductDetails({ params }) {
   const discount = getDiscountPercent(product);
   const related = await getRelatedProducts(product);
 
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: product.category.name, href: `/category/${product.category.slug}` },
+    { label: product.name },
+  ];
+
   return (
     <>
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          { label: product.category.name, href: `/category/${product.category.slug}` },
-          { label: product.name },
-        ]}
-      />
+      <JsonLd data={[productJsonLd(product), breadcrumbJsonLd(breadcrumbs, `/product/${product.slug}`)]} />
+      <Breadcrumbs items={breadcrumbs} />
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[55fr_45fr] lg:gap-14">
         <ProductGallery images={product.images} badge={discount > 0 ? <Badge>-{discount}%</Badge> : null} />
