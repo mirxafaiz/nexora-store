@@ -34,6 +34,7 @@ export const metadata = {
   openGraph: OPEN_GRAPH_DEFAULTS,
   // Large picture preview on X/Twitter. The image itself is app/opengraph-image.png.
   twitter: { card: "summary_large_image" },
+  verification: { google: "Gh0Qm9cO4aSQdY0dr0lPOaj0SlzI34wBwrY9m2Rc1wM" },
 };
 
 export default function RootLayout({ children }) {

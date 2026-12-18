@@ -17,6 +17,9 @@ const RETURN_POLICY = {
   applicableCountry: "PK",
   returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
   merchantReturnDays: RETURN_DAYS,
+  returnMethod: "https://schema.org/ReturnByMail",
+  itemDefectReturnFees: "https://schema.org/FreeReturn",
+  customerRemorseReturnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
 };
 
 export function organizationJsonLd() {
