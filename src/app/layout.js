@@ -25,11 +25,11 @@ export const metadata = {
   // Full site address, so link previews and the sitemap use absolute links.
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "NEXORA | Modern Technology. Smarter Living.",
+    default: "NEXORA | Online Gadget Store in Pakistan",
     template: "%s | NEXORA", // other pages show e.g. "Shop | NEXORA"
   },
   description:
-    "Shop audio devices, smart wearables, chargers, gaming gear, computer accessories and smart home gadgets at NEXORA.",
+    "NEXORA is an online gadget store in Pakistan for headphones, smartwatches, power banks, gaming gear and smart home devices, with Cash on Delivery.",
   // What WhatsApp, LinkedIn etc. show when someone shares a link.
   openGraph: OPEN_GRAPH_DEFAULTS,
   // Large picture preview on X/Twitter. The image itself is app/opengraph-image.png.
