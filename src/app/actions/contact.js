@@ -28,7 +28,15 @@ export async function sendMessage(prevState, formData) {
   const user = await getCurrentUser();
   const supabase = await createClient();
   const { error } = await supabase.from("contact_messages").insert({ ...values, user_id: user?.id ?? null });
-  if (error) return { message: "Sorry, your message couldn't be sent. Please try again.", values };
+  if (error) {
+    const limited = /Too many/.test(error.message);
+    return {
+      message: limited
+        ? "You've sent several messages recently. Please wait an hour before sending another."
+        : "Sorry, your message couldn't be sent. Please try again.",
+      values,
+    };
+  }
 
   return { success: true };
 }

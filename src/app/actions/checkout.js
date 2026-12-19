@@ -23,10 +23,10 @@ export async function placeOrder(prevState, formData) {
   };
 
   const errors = {};
-  if (shipping.name.length < 2) errors.name = "Enter the receiver's full name.";
+  if (shipping.name.length < 2 || shipping.name.length > 80) errors.name = "Enter the receiver's full name.";
   if (!PHONE.test(shipping.phone)) errors.phone = "Enter a valid phone number, e.g. +92 300 1234567.";
-  if (shipping.address.length < 6) errors.address = "Enter the full delivery address.";
-  if (shipping.city.length < 2) errors.city = "Enter your city.";
+  if (shipping.address.length < 6 || shipping.address.length > 300) errors.address = "Enter the full delivery address.";
+  if (shipping.city.length < 2 || shipping.city.length > 80) errors.city = "Enter your city.";
   if (shipping.postal_code && !/^[0-9]{4,6}$/.test(shipping.postal_code)) errors.postalCode = "Postal code should be 4–6 digits.";
 
   // Cart items sent from the browser: [{ slug, quantity }]
@@ -66,7 +66,9 @@ export async function placeOrder(prevState, formData) {
     return {
       message: stock
         ? `Sorry, there isn't enough stock left for ${stock[1]}. Please lower the quantity in your cart.`
-        : "We couldn't place your order. Please try again.",
+        : /Too many/.test(error.message)
+          ? "You've placed several orders in the last hour. Please try again later."
+          : "We couldn't place your order. Please try again.",
       values: shipping,
     };
   }

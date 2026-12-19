@@ -1,9 +1,9 @@
 "use server";
 
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { safeNext } from "@/lib/auth";
+import { SITE_URL } from "@/lib/site";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -52,14 +52,13 @@ export async function register(prevState, formData) {
   if (password !== confirm) errors.confirmPassword = "Passwords don't match.";
   if (Object.keys(errors).length) return { errors, values };
 
-  const origin = (await headers()).get("origin") ?? "http://localhost:3000";
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       data: { full_name: fullName }, // saved into profiles by the database trigger
-      emailRedirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}`,
+      emailRedirectTo: `${SITE_URL}/auth/callback?next=${encodeURIComponent(next)}`,
     },
   });
   if (error) return { message: friendly(error.message), values };
@@ -77,10 +76,9 @@ export async function requestPasswordReset(prevState, formData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   if (!EMAIL.test(email)) return { errors: { email: "Enter a valid email address." }, values: { email } };
 
-  const origin = (await headers()).get("origin") ?? "http://localhost:3000";
   const supabase = await createClient();
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${origin}/auth/callback?next=/reset-password`,
+    redirectTo: `${SITE_URL}/auth/callback?next=/reset-password`,
   });
   if (error) return { message: friendly(error.message), values: { email } };
 
