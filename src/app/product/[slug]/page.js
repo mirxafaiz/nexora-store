@@ -7,6 +7,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import ProductGallery from "@/components/product/ProductGallery";
 import ProductInfo from "@/components/product/ProductInfo";
 import ProductTabs from "@/components/product/ProductTabs";
+import ProductFaq from "@/components/product/ProductFaq";
 import ProductGrid from "@/components/product/ProductGrid";
 import ProductPageSkeleton from "@/components/product/ProductPageSkeleton";
 import { getAllProducts, getProductBySlug, getRelatedProducts } from "@/lib/products";
@@ -75,6 +76,8 @@ async function ProductDetails({ params }) {
       </div>
 
       <ProductTabs description={product.description} highlights={product.highlights} specs={product.specs} />
+
+      <ProductFaq product={product} />
 
       {related.length > 0 && (
         <section className="mt-16 md:mt-20">

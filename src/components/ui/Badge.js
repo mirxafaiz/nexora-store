@@ -1,6 +1,6 @@
 // Small label shown on product cards, e.g. "-9%" or "New".
 const variants = {
-  sale: "bg-brand text-white",
+  sale: "bg-brand text-ink",
   dark: "bg-ink text-white",
   light: "border border-ink/10 bg-white text-ink",
 };
